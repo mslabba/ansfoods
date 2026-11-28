@@ -23,7 +23,7 @@ Bilingual (Malayalam / English) storefront for **ANS Foods**, a Kerala health-fo
 - Cart with quantity controls
 - Bilingual checkout (customer + delivery details, order summary)
 - Cash on Delivery flow — after the order is placed, a WhatsApp connect
-  option (9037138030) opens with the order details prefilled
+  option (9633717330) opens with the order details prefilled
 - Ayurvedic-inspired palette (botanical green, deep forest, maroon,
   terracotta, gold) with Manjari / Noto Serif Malayalam typography
 
