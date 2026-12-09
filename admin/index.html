@@ -222,6 +222,7 @@
         <div><label for="pf_featured">Sort order</label><input id="pf_featured" type="number" step="1" value="0" /></div>
         <div><label class="checkrow" style="margin-top:34px;"><input type="checkbox" id="pf_active" checked /> Show in shop</label></div>
       </div>
+      <label class="checkrow" style="margin-top:10px;"><input type="checkbox" id="pf_show_price_note" checked /> Show "Inclusive of taxes and delivery charge" under the price</label>
       <label for="pf_image_file">Product image *</label>
       <input id="pf_image_file" type="file" accept="image/*" />
       <input id="pf_image" placeholder="assets/uploads/… — filled automatically after upload, or paste a path" style="margin-top:8px;" />
@@ -467,6 +468,7 @@
     $('pf_stock').value = p ? p.stock : '0';
     $('pf_featured').value = p ? (p.featured || 0) : '0';
     $('pf_active').checked = p ? !!p.active : true;
+    $('pf_show_price_note').checked = p ? p.showPriceNote !== false : true;
     $('pf_image').value = p ? (p.image || '') : '';
     $('pf_image_file').value = '';
     updateImgPrev();
@@ -561,7 +563,8 @@
       benefits: collectBenefits(),
       price: $('pf_price').value, stock: $('pf_stock').value,
       type: $('pf_type').value, featured: $('pf_featured').value,
-      image: $('pf_image').value, active: $('pf_active').checked
+      image: $('pf_image').value, active: $('pf_active').checked,
+      show_price_note: $('pf_show_price_note').checked
     };
     var url, method;
     if (editingId) { url = '/api/admin/products/' + encodeURIComponent(editingId); method = 'PUT'; }
