@@ -261,8 +261,8 @@ router.post('/products', async (req, res) => {
       const { rows } = await db.query(
         `INSERT INTO products
            (id, name_en, name_ml, grain_en, grain_ml, short_en, short_ml, copy_en, copy_ml,
-            price_paise, image, type, featured, stock, active, benefits)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)
+            price_paise, image, type, featured, stock, active, benefits, show_price_note)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17)
          RETURNING *`,
         [id,
          String(b.name_en).trim(), String(b.name_ml || '').trim(),
@@ -271,7 +271,8 @@ router.post('/products', async (req, res) => {
          String(b.copy_en || '').trim(), String(b.copy_ml || '').trim(),
          Math.round(Number(b.price) * 100), String(b.image).trim(),
          String(b.type || '').trim().toLowerCase(), Number(b.featured) || 0,
-         Number(b.stock) || 0, b.active !== false, JSON.stringify(benefits)]
+         Number(b.stock) || 0, b.active !== false, JSON.stringify(benefits),
+         b.show_price_note !== false]
       );
       await productsLib.refresh();
       res.status(201).json({ product: rowToAdminProduct(rows[0]) });
@@ -315,6 +316,7 @@ router.put('/products/:id', async (req, res) => {
     if (b.featured !== undefined) push('featured', Number(b.featured) || 0);
     if (b.stock !== undefined) push('stock', Number(b.stock) || 0);
     if (b.active !== undefined) push('active', !!b.active);
+    if (b.show_price_note !== undefined) push('show_price_note', !!b.show_price_note);
     if (benefits !== undefined) push('benefits', JSON.stringify(benefits));
     if (!sets.length) return res.status(400).json({ error: 'Nothing to update.' });
     push('updated_at', new Date());

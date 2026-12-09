@@ -29,6 +29,9 @@ function rowToProduct(r) {
     featured: r.featured || 0,
     stock: r.stock == null ? 0 : r.stock,
     active: !!r.active,
+    // Per-product price note ("Inclusive of taxes and delivery charge").
+    // Defaults to shown: NULL (migration not run yet, or an old row) means on.
+    showPriceNote: r.show_price_note == null ? true : !!r.show_price_note,
     benefits: normalizeBenefits(r.benefits),
   };
 }
