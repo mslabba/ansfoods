@@ -50,7 +50,6 @@
   .shop-empty { text-align: center; padding: 70px 20px; color: var(--muted); }
   .shop-empty h2 { font-family: var(--serif); color: var(--ink); font-size: 28px; margin: 0 0 10px; }
   .shop-empty p { margin: 0 0 20px; }
-  a.checkout-btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
   @media (max-width: 720px) {
     .shop-hero, .shop-toolbar, .shop-grid-wrap { padding-left: 18px; padding-right: 18px; }
     .shop-meta { margin-left: 0; width: 100%; justify-content: space-between; }
@@ -138,8 +137,9 @@
       <div class="cart-items" id="cartItems"></div>
       <div class="cart-foot">
         <div class="total-row"><span><span data-en>Total</span><span data-ml lang="ml">ആകെ</span></span><strong id="cartTotal">₹0</strong></div>
-        <p class="delivery-copy"><span data-en>Shipping charges and delivery time are confirmed after you place the order.</span><span data-ml lang="ml">ഓർഡർ നൽകിയ ശേഷം ഷിപ്പിംഗ് ചാർജും ഡെലിവറി സമയവും സ്ഥിരീകരിക്കും.</span></p>
-        <a class="checkout-btn" id="checkoutBtn" href="/#cart"><span data-en>Proceed to checkout</span><span data-ml lang="ml">ചെക്ക്ഔട്ടിലേക്ക് തുടരുക</span></a>
+        <p class="cart-price-note" id="cartPriceNote" hidden></p>
+        <p class="delivery-copy"><span data-en>Delivery time is confirmed after you place the order.</span><span data-ml lang="ml">ഓർഡർ നൽകിയ ശേഷം ഡെലിവറി സമയം സ്ഥിരീകരിക്കും.</span></p>
+        <a class="checkout-btn" id="checkoutBtn" href="/checkout"><span data-en>Proceed to checkout</span><span data-ml lang="ml">ചെക്ക്ഔട്ടിലേക്ക് തുടരുക</span></a>
       </div>
     </section>
   </div>
@@ -171,6 +171,8 @@
   var overlay = document.getElementById('cartOverlay');
   var cartItems = document.getElementById('cartItems');
   var cartTotal = document.getElementById('cartTotal');
+  var cartPriceNote = document.getElementById('cartPriceNote');
+  var checkoutBtn = document.getElementById('checkoutBtn');
   var lastFocus = null;
 
   var state = { q: '', type: 'all', sort: 'featured' };
@@ -231,10 +233,17 @@
     var ids = Object.keys(cart).filter(function (id) { return cart[id] > 0 && products[id]; });
     ANS.ui.syncCartBadge(totalQty());
     cartTotal.textContent = ANS.money(ANS.cart.total(cart));
-    if (!ids.length) {
+    var note = ANS.cartPriceNote(cart, language);
+    cartPriceNote.textContent = note;
+    cartPriceNote.hidden = !note;
+    if (totalQty() === 0) {
       cartItems.innerHTML = '<p class="cart-empty">' + t('Your cart is empty.', 'നിങ്ങളുടെ കാർട്ട് ശൂന്യമാണ്.') + '</p>';
+      checkoutBtn.setAttribute('aria-disabled', 'true');
+      checkoutBtn.style.opacity = '.45';
       return;
     }
+    checkoutBtn.removeAttribute('aria-disabled');
+    checkoutBtn.style.opacity = '1';
     cartItems.innerHTML = ids.map(function (id) {
       var p = products[id];
       return '<div class="cart-item"><img src="' + p.img + '" alt="" />' +
@@ -275,6 +284,10 @@
   });
   overlay.querySelector('.close-btn').addEventListener('click', closeCart);
   overlay.addEventListener('click', function (e) { if (e.target === overlay) closeCart(); });
+  // Checkout is its own page (/checkout) so a reload cannot lose it.
+  checkoutBtn.addEventListener('click', function (e) {
+    if (checkoutBtn.getAttribute('aria-disabled') === 'true') e.preventDefault();
+  });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     if (overlay.classList.contains('open')) closeCart();

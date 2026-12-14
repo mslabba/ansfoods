@@ -133,77 +133,13 @@
       <div class="cart-items" id="cartItems"></div>
       <div class="cart-foot">
         <div class="total-row"><span><span data-en>Total</span><span data-ml lang="ml">ആകെ</span></span><strong id="cartTotal">₹0</strong></div>
-        <p class="delivery-copy"><span data-en>Shipping charges and delivery time are confirmed after you place the order.</span><span data-ml lang="ml">ഓർഡർ നൽകിയ ശേഷം ഷിപ്പിംഗ് ചാർജും ഡെലിവറി സമയവും സ്ഥിരീകരിക്കും.</span></p>
-        <button class="checkout-btn" id="checkoutBtn" type="button"><span data-en>Proceed to checkout</span><span data-ml lang="ml">ചെക്ക്ഔട്ടിലേക്ക് തുടരുക</span></button>
+        <p class="cart-price-note" id="cartPriceNote" hidden></p>
+        <p class="delivery-copy"><span data-en>Delivery time is confirmed after you place the order.</span><span data-ml lang="ml">ഓർഡർ നൽകിയ ശേഷം ഡെലിവറി സമയം സ്ഥിരീകരിക്കും.</span></p>
+        <a class="checkout-btn" id="checkoutBtn" href="/checkout"><span data-en>Proceed to checkout</span><span data-ml lang="ml">ചെക്ക്ഔട്ടിലേക്ക് തുടരുക</span></a>
       </div>
     </section>
   </div>
 
-  <section class="checkout-overlay" id="checkoutOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
-    <div class="detail-topbar">
-      <button class="checkout-back detail-back" type="button"><span data-en>← Back to cart</span><span data-ml lang="ml">← കാർട്ടിലേക്ക് മടങ്ങുക</span></button>
-      <button class="checkout-close detail-close" type="button" aria-label="Close checkout">×</button>
-    </div>
-    <div class="checkout-main">
-      <div>
-        <h2 id="checkoutTitle"><span data-en>Checkout</span><span data-ml lang="ml">ചെക്ക്ഔട്ട്</span></h2>
-        <p class="checkout-intro"><span data-en>Enter the delivery details for this order.</span><span data-ml lang="ml">ഈ ഓർഡറിന്റെ ഡെലിവറി വിവരങ്ങൾ നൽകുക.</span></p>
-        <form class="checkout-form" id="checkoutForm">
-          <div class="field full"><label for="customerName"><span data-en>Full name</span><span data-ml lang="ml">പൂർണ്ണ പേര്</span></label><input id="customerName" name="name" autocomplete="name" required /></div>
-          <div class="field"><label for="customerPhone"><span data-en>Mobile number</span><span data-ml lang="ml">മൊബൈൽ നമ്പർ</span></label><input id="customerPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required /></div>
-          <div class="field"><label for="customerEmail"><span data-en>Email</span><span data-ml lang="ml">ഇമെയിൽ</span></label><input id="customerEmail" name="email" type="email" autocomplete="email" /></div>
-          <div class="field full"><label for="customerAddress"><span data-en>Delivery address</span><span data-ml lang="ml">ഡെലിവറി വിലാസം</span></label><textarea id="customerAddress" name="address" autocomplete="street-address" required></textarea></div>
-          <div class="field"><label for="customerDistrict"><span data-en>District</span><span data-ml lang="ml">ജില്ല</span></label><input id="customerDistrict" name="district" autocomplete="address-level2" required /></div>
-          <div class="field"><label for="customerPincode"><span data-en>PIN code</span><span data-ml lang="ml">പിൻ കോഡ്</span></label><input id="customerPincode" name="pincode" inputmode="numeric" autocomplete="postal-code" required /></div>
-          <div class="payment-panel">
-            <h3><span data-en>Payment method</span><span data-ml lang="ml">പേയ്‌മെന്റ് രീതി</span></h3>
-            <label class="pay-option" id="codOption" hidden>
-              <input type="radio" name="paymethod" value="cod" disabled />
-              <span class="pay-option-body">
-                <strong><span data-en>Cash on Delivery</span><span data-ml lang="ml">ക്യാഷ് ഓൺ ഡെലിവറി</span></strong>
-                <small><span data-en>Pay when your order arrives.</span><span data-ml lang="ml">ഓർഡർ എത്തുമ്പോൾ പണം നൽകുക.</span></small>
-              </span>
-            </label>
-            <label class="pay-option">
-              <input type="radio" name="paymethod" value="online" checked />
-              <span class="pay-option-body">
-                <strong><span data-en>Pay online</span><span data-ml lang="ml">ഓൺലൈനായി അടയ്ക്കുക</span></strong>
-                <small><span data-en>UPI, cards and netbanking — secure payment.</span><span data-ml lang="ml">UPI, കാർഡ്, നെറ്റ്ബാങ്കിംഗ് — സുരക്ഷിത പേയ്‌മെന്റ്.</span></small>
-              </span>
-            </label>
-            <p class="checkout-agree"><span data-en>By placing an order you agree to our <a href="/terms" target="_blank">Terms</a>, <a href="/privacy-policy" target="_blank">Privacy Policy</a> and <a href="/refund-policy" target="_blank">Refund Policy</a>.</span><span data-ml lang="ml">ഓർഡർ നൽകുന്നതിലൂടെ നിങ്ങൾ ഞങ്ങളുടെ <a href="/terms" target="_blank">നിബന്ധനകൾ</a>, <a href="/privacy-policy" target="_blank">സ്വകാര്യതാ നയം</a>, <a href="/refund-policy" target="_blank">റീഫണ്ട് നയം</a> എന്നിവ അംഗീകരിക്കുന്നു.</span></p>
-            <button class="confirm-order-btn" type="submit" id="placeOrderBtn"><span data-en>Place order</span><span data-ml lang="ml">ഓർഡർ നൽകുക</span></button>
-          </div>
-        </form>
-      </div>
-      <aside class="checkout-summary" aria-label="Order summary">
-        <h3><span data-en>Order summary</span><span data-ml lang="ml">ഓർഡർ സംഗ്രഹം</span></h3>
-        <div id="checkoutSummaryItems"></div>
-        <div class="summary-total"><span><span data-en>Total</span><span data-ml lang="ml">ആകെ</span></span><strong id="checkoutTotal">₹0</strong></div>
-        <p class="after-payment" id="payMethodNote"><span data-en>Payment method: Online (UPI, cards, netbanking). You will be taken to the secure payment page after you place the order.</span><span data-ml lang="ml">പേയ്‌മെന്റ് രീതി: ഓൺലൈൻ (UPI, കാർഡ്, നെറ്റ്ബാങ്കിംഗ്). ഓർഡർ നൽകിയ ശേഷം സുരക്ഷിത പേയ്‌മെന്റ് പേജിലേക്ക് പോകും.</span></p>
-      </aside>
-    </div>
-  </section>
-
-  <section class="confirmation-overlay" id="confirmationOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="confirmationTitle">
-    <div class="confirmation-card">
-      <div class="confirmation-mark" aria-hidden="true">✓</div>
-      <h2 id="confirmationTitle"><span data-en>COD order placed.</span><span data-ml lang="ml">COD ഓർഡർ നൽകി.</span></h2>
-      <p class="confirmation-order"><span data-en>Order ID</span><span data-ml lang="ml">ഓർഡർ ID</span>: <strong id="confirmationOrderId">–</strong></p>
-      <p class="confirmation-lead" id="confirmationLead"><span data-en>Your order details are ready. Now connect with ANS Foods on WhatsApp to confirm Cash on Delivery, shipping charges and delivery time.</span><span data-ml lang="ml">ഓർഡർ വിവരങ്ങൾ തയ്യാറാണ്. ക്യാഷ് ഓൺ ഡെലിവറി, ഷിപ്പിംഗ് ചാർജ്, ഡെലിവറി സമയം എന്നിവ സ്ഥിരീകരിക്കാൻ ഇനി ANS Foods-മായി വാട്ട്‌സ്ആപ്പിൽ ബന്ധപ്പെടുക.</span></p>
-      <div class="confirmation-summary" id="confirmationSummaryItems"></div>
-      <div class="confirmation-total"><span><span data-en>Order total</span><span data-ml lang="ml">ഓർഡർ ആകെ</span></span><strong id="confirmationTotal">₹0</strong></div>
-      <a class="whatsapp-btn" id="whatsappConnect" href="https://wa.me/919633717330" target="_blank" rel="noopener">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.4-4.7A8.5 8.5 0 1 1 20.5 11.7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.2 7.7c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.8 1.9c.1.3.1.5-.1.7l-.6.7c-.2.2-.1.4 0 .6.6 1.1 1.5 2 2.6 2.6.2.1.4.2.6 0l.8-1c.2-.2.4-.3.7-.2l1.8.9c.3.1.4.3.4.5 0 .4-.2 1.4-1 1.9-.7.5-1.6.7-2.7.4-1.1-.3-2.7-1-4.5-2.7-1.4-1.4-2.4-3.2-2.7-4.4-.3-1.1 0-1.9.4-2.4Z" fill="currentColor"/></svg>
-        <span data-en>Connect on WhatsApp</span><span data-ml lang="ml">വാട്ട്‌സ്ആപ്പിൽ ബന്ധപ്പെടുക</span>
-      </a>
-      <p class="confirmation-note"><span data-en>ANS Foods will confirm shipping charges and the expected delivery time on WhatsApp.</span><span data-ml lang="ml">ഷിപ്പിംഗ് ചാർജും പ്രതീക്ഷിക്കുന്ന ഡെലിവറി സമയവും ANS Foods വാട്ട്‌സ്ആപ്പിൽ സ്ഥിരീകരിക്കും.</span></p>
-      <div class="confirmation-actions">
-        <button class="text-btn confirmation-back" type="button"><span data-en>Back to checkout</span><span data-ml lang="ml">ചെക്ക്ഔട്ടിലേക്ക് മടങ്ങുക</span></button>
-        <button class="text-btn confirmation-close" type="button"><span data-en>Continue shopping</span><span data-ml lang="ml">ഷോപ്പിംഗ് തുടരുക</span></button>
-      </div>
-    </div>
-  </section>
   <button class="cart-fab" type="button" aria-label="Open cart">
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2.2 9.2a2 2 0 0 0 2 1.5h7.7a2 2 0 0 0 1.9-1.4L21 7H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19" r="1.3" fill="currentColor"/><circle cx="17.5" cy="19" r="1.3" fill="currentColor"/></svg>
     <span class="cart-count">0</span>
@@ -220,105 +156,15 @@
       var overlay = document.getElementById('cartOverlay');
       var cartItems = document.getElementById('cartItems');
       var cartTotal = document.getElementById('cartTotal');
+      var cartPriceNote = document.getElementById('cartPriceNote');
       var checkoutBtn = document.getElementById('checkoutBtn');
-      var checkoutOverlay = document.getElementById('checkoutOverlay');
-      var checkoutSummaryItems = document.getElementById('checkoutSummaryItems');
-      var checkoutTotal = document.getElementById('checkoutTotal');
-      var confirmationOverlay = document.getElementById('confirmationOverlay');
-      var confirmationSummaryItems = document.getElementById('confirmationSummaryItems');
-      var confirmationTotal = document.getElementById('confirmationTotal');
-      var whatsappConnect = document.getElementById('whatsappConnect');
-      var checkoutForm = document.getElementById('checkoutForm');
       var toast = document.querySelector('.toast');
       var lastFocus = null;
 
-      var lastOrder = null;
-
-      /* ============================================================
-         ONLINE PAYMENTS — server-backed via Cashfree.
-         The browser never handles keys: /api/payments/session creates a
-         Cashfree payment session using the keys stored in /admin/.
-         Cashfree's own checkout page collects the payment, then redirects
-         to order-status.html, which polls /api/orders/:id.
-         ============================================================ */
-      var cashfreeSdkPromise = null;
-      function loadCashfreeSdk() {
-        if (cashfreeSdkPromise) return cashfreeSdkPromise;
-        cashfreeSdkPromise = new Promise(function(resolve, reject){
-          var s = document.createElement('script');
-          s.src = 'https://sdk.cashfree.com/js/v3/cashfree.js';
-          s.onload = function(){ resolve(); };
-          s.onerror = function(){ reject(new Error('sdk')); };
-          document.head.appendChild(s);
-        });
-        return cashfreeSdkPromise;
-      }
-      function postJSON(url, data) {
-        return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-          .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, body: j }; }); })
-          .then(function(r){ if (!r.ok) throw new Error(r.body.error || 'Request failed'); return r.body; });
-      }
-      function collectCheckout() {
-        var form = new FormData(checkoutForm);
-        return {
-          customer: {
-            name: form.get('name'), phone: form.get('phone'), email: form.get('email') || '',
-            address: form.get('address'), district: form.get('district'), pincode: form.get('pincode')
-          },
-          items: Object.keys(cart).filter(function(id){ return cart[id] > 0; })
-            .map(function(id){ return { id: id, qty: cart[id] }; })
-        };
-      }
-
-      function generateOrderId() {
-        var d = new Date();
-        var ymd = d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2);
-        var rand = Math.random().toString(36).slice(2, 6).toUpperCase();
-        return 'ANS-' + ymd + '-' + rand;
-      }
-
-      function buildOrder(method, server) {
-        var form = new FormData(checkoutForm);
-        var ids = Object.keys(cart).filter(function(id){ return cart[id] > 0; });
-        var items = ids.map(function(id){
-          var p = products[id];
-          return { id: id, name: t(p.en, p.ml), qty: cart[id], price: p.price };
-        });
-        // The server is the source of truth for the order id and total.
-        var amountPaise = server ? server.amountPaise : totalPrice() * 100;
-        return {
-          id: server ? server.orderId : generateOrderId(),
-          items: items,
-          amount: amountPaise / 100,
-          amountPaise: amountPaise,
-          method: method,
-          customer: {
-            name: form.get('name'), phone: form.get('phone'), email: form.get('email'),
-            address: form.get('address'), district: form.get('district'), pincode: form.get('pincode')
-          }
-        };
-      }
-      function completeOrder(order, paymentId) {
-        lastOrder = order;
-        Object.keys(cart).forEach(function(id){ delete cart[id]; });
-        renderCart();
-        openConfirmation(order, paymentId);
-      }
-
-      function renderPayNote() {
-        var method = checkoutForm.querySelector('input[name="paymethod"]:checked').value;
-        var note = document.getElementById('payMethodNote');
-        note.innerHTML = '<span>' + esc(method === 'online'
-          ? t('Payment method: Online (UPI, cards, netbanking). You will be taken to the secure payment page after you place the order.',
-               'പേയ്‌മെന്റ് രീതി: ഓൺലൈൻ (UPI, കാർഡ്, നെറ്റ്ബാങ്കിംഗ്). ഓർഡർ നൽകിയ ശേഷം സുരക്ഷിത പേയ്‌മെന്റ് പേജിലേക്ക് പോകും.')
-          : t('Payment method: Cash on Delivery. Shipping charge and delivery time will be shown for confirmation after you place the order.',
-               'പേയ്‌മെന്റ് രീതി: ക്യാഷ് ഓൺ ഡെലിവറി. ഓർഡർ നൽകിയ ശേഷം ഷിപ്പിംഗ് ചാർജും ഡെലിവറി സമയവും സ്ഥിരീകരിക്കാം.')) + '</span>';
-      }
-
       function t(en, ml) { return language === 'ml' ? ml : en; }
-      function esc(s) { return String(s).replace(/[&<>'"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]; }); }
-      function totalQty() { return Object.keys(cart).reduce(function(sum, id){ return sum + cart[id]; }, 0); }
-      function totalPrice() { return Object.keys(cart).reduce(function(sum, id){ return sum + (products[id].price * cart[id]); }, 0); }
+      function esc(s) { return ANS.esc(s); }
+      function totalQty() { return ANS.cart.count(cart); }
+      function totalPrice() { return ANS.cart.total(cart); }
 
       function showToast(message) {
         toast.textContent = message;
@@ -329,13 +175,18 @@
 
       function renderCart() {
         ANS.cart.save(cart);
-        var ids = Object.keys(cart).filter(function(id){ return cart[id] > 0; });
+        // Items the fallback catalog does not know yet are skipped for
+        // display until the live catalog refresh lands; they stay in the
+        // cart (see loadCart in store.js).
+        var ids = Object.keys(cart).filter(function(id){ return cart[id] > 0 && products[id]; });
         ANS.ui.syncCartBadge(totalQty());
         cartTotal.textContent = '₹' + totalPrice().toLocaleString('en-IN');
-        if (!ids.length) {
+        var note = ANS.cartPriceNote(cart, language);
+        cartPriceNote.textContent = note;
+        cartPriceNote.hidden = !note;
+        if (totalQty() === 0) {
           cartItems.innerHTML = '<div class="empty">' + esc(t('Your cart is empty. Add a millet mix to begin.', 'കാർട്ട് ശൂന്യമാണ്. തുടങ്ങാൻ ഒരു മില്ലറ്റ് മിക്സ് ചേർക്കൂ.')) + '</div>';
           checkoutBtn.setAttribute('aria-disabled', 'true');
-          checkoutBtn.disabled = true;
           checkoutBtn.style.opacity = '.45';
         } else {
           cartItems.innerHTML = ids.map(function(id){
@@ -347,50 +198,10 @@
               '<button class="remove-btn" type="button" data-remove>' + esc(t('Remove','നീക്കുക')) + '</button></div>';
           }).join('');
           checkoutBtn.removeAttribute('aria-disabled');
-          checkoutBtn.disabled = false;
           checkoutBtn.style.opacity = '1';
         }
       }
 
-      function renderCheckout() {
-        var ids = Object.keys(cart).filter(function(id){ return cart[id] > 0; });
-        checkoutSummaryItems.innerHTML = ids.map(function(id){
-          var p = products[id];
-          return '<div class="summary-item"><span>' + esc(language === 'ml' ? p.ml : p.en) + ' × ' + cart[id] + '</span><strong>₹' + (p.price * cart[id]).toLocaleString('en-IN') + '</strong></div>';
-        }).join('');
-        checkoutTotal.textContent = '₹' + totalPrice().toLocaleString('en-IN');
-        renderPayNote();
-      }
-
-      function renderConfirmation(order, paymentId) {
-        var paidOnline = order.method === 'online';
-        document.getElementById('confirmationOrderId').textContent = order.id;
-        document.getElementById('confirmationTitle').innerHTML = '<span>' + esc(paidOnline
-          ? t('Payment successful — order placed.', 'പേയ്‌മെന്റ് വിജയകരം — ഓർഡർ നൽകി.')
-          : t('COD order placed.', 'COD ഓർഡർ നൽകി.')) + '</span>';
-        document.getElementById('confirmationLead').innerHTML = '<span>' + esc(paidOnline
-          ? t('Your payment is confirmed and your order is with ANS Foods. Connect on WhatsApp if you need help with shipping and delivery time.',
-               'നിങ്ങളുടെ പേയ്‌മെന്റ് സ്ഥിരീകരിച്ചു, ഓർഡർ ANS Foods-ന് ലഭിച്ചു. ഷിപ്പിംഗിനും ഡെലിവറി സമയത്തിനും സഹായം വേണമെങ്കിൽ വാട്ട്‌സ്ആപ്പിൽ ബന്ധപ്പെടുക.')
-          : t('Your order details are ready. Now connect with ANS Foods on WhatsApp to confirm Cash on Delivery, shipping charges and delivery time.',
-               'ഓർഡർ വിവരങ്ങൾ തയ്യാറാണ്. ക്യാഷ് ഓൺ ഡെലിവറി, ഷിപ്പിംഗ് ചാർജ്, ഡെലിവറി സമയം എന്നിവ സ്ഥിരീകരിക്കാൻ ഇനി ANS Foods-മായി വാട്ട്‌സ്ആപ്പിൽ ബന്ധപ്പെടുക.')) + '</span>';
-        confirmationSummaryItems.innerHTML = order.items.map(function(it){
-          return '<div class="summary-item"><span>' + esc(it.name) + ' × ' + it.qty + '</span><strong>₹' + (it.price * it.qty).toLocaleString('en-IN') + '</strong></div>';
-        }).join('');
-        confirmationTotal.textContent = '₹' + order.amount.toLocaleString('en-IN');
-
-        var itemLines = order.items.map(function(it){
-          return '• ' + it.name + ' × ' + it.qty + ' — ₹' + (it.price * it.qty).toLocaleString('en-IN');
-        });
-        var payLineMl = paidOnline ? 'പേയ്‌മെന്റ്: ഓൺലൈൻ (വിജയകരം)' : 'പേയ്‌മെന്റ്: ക്യാഷ് ഓൺ ഡെലിവറി';
-        var payLineEn = paidOnline ? 'Payment: Online (successful)' : 'Payment: Cash on Delivery';
-        var c = order.customer;
-        var addrLine = c.address + ', ' + c.district + ' - ' + c.pincode;
-        var payRef = (paidOnline && paymentId) ? '\n' + (language === 'ml' ? 'പേയ്‌മെന്റ് ID: ' : 'Payment ID: ') + paymentId : '';
-        var message = language === 'ml'
-          ? 'നമസ്കാരം ANS Foods, ഞാൻ ഈ ഓർഡർ നൽകി:\n\n' + itemLines.join('\n') + '\n\nഓർഡർ ID: ' + order.id + '\nആകെ: ₹' + order.amount.toLocaleString('en-IN') + '\n' + payLineMl + '\nപേര്: ' + c.name + '\nഫോൺ: ' + c.phone + '\nവിലാസം: ' + addrLine + payRef + '\n\nഷിപ്പിംഗ് ചാർജ്, ഡെലിവറി സമയം എന്നിവ സ്ഥിരീകരിക്കുക.'
-          : 'Hello ANS Foods, I have placed this order:\n\n' + itemLines.join('\n') + '\n\nOrder ID: ' + order.id + '\nTotal: ₹' + order.amount.toLocaleString('en-IN') + '\n' + payLineEn + '\nName: ' + c.name + '\nPhone: ' + c.phone + '\nAddress: ' + addrLine + payRef + '\n\nPlease confirm shipping charges and delivery time.';
-        whatsappConnect.href = 'https://wa.me/919633717330?text=' + encodeURIComponent(message);
-      }
       function openCart() {
         lastFocus = document.activeElement;
         overlay.classList.add('open');
@@ -404,47 +215,6 @@
         overlay.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
         if (lastFocus) lastFocus.focus();
-      }
-      function openCheckout() {
-        if (!totalQty()) return;
-        overlay.classList.remove('open');
-        overlay.setAttribute('aria-hidden', 'true');
-        renderCheckout();
-        checkoutOverlay.classList.add('open');
-        checkoutOverlay.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-        checkoutOverlay.scrollTop = 0;
-        window.setTimeout(function(){ document.getElementById('customerName').focus(); }, 30);
-      }
-      function closeCheckout(reopenCart) {
-        checkoutOverlay.classList.remove('open');
-        checkoutOverlay.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-        if (reopenCart) openCart();
-        else if (lastFocus) lastFocus.focus();
-      }
-      function openConfirmation(order, paymentId) {
-        renderConfirmation(order, paymentId);
-        checkoutOverlay.classList.remove('open');
-        checkoutOverlay.setAttribute('aria-hidden', 'true');
-        confirmationOverlay.classList.add('open');
-        confirmationOverlay.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-        confirmationOverlay.scrollTop = 0;
-        window.setTimeout(function(){ whatsappConnect.focus(); }, 30);
-      }
-      function closeConfirmation(backToCheckout) {
-        confirmationOverlay.classList.remove('open');
-        confirmationOverlay.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-        if (backToCheckout) {
-          checkoutOverlay.classList.add('open');
-          checkoutOverlay.setAttribute('aria-hidden', 'false');
-          document.body.style.overflow = 'hidden';
-          document.querySelector('.confirm-order-btn').focus();
-        } else if (lastFocus) {
-          lastFocus.focus();
-        }
       }
 
       function renderHomeGrid() {
@@ -497,8 +267,6 @@
           language = ANS.setLang(btn.getAttribute('data-lang'));
           renderHomeGrid();
           renderCart();
-          renderCheckout();
-          if (confirmationOverlay.classList.contains('open') && lastOrder) renderConfirmation(lastOrder);
         });
       });
       renderHomeGrid();
@@ -507,7 +275,7 @@
       ANS.cart.onChange(function(fresh){
         Object.keys(cart).forEach(function(id){ delete cart[id]; });
         Object.keys(fresh).forEach(function(id){ cart[id] = fresh[id]; });
-        renderCart(); renderCheckout();
+        renderCart();
       });
       document.querySelector('.open-cart').addEventListener('click', openCart);
       document.querySelector('.close-btn').addEventListener('click', closeCart);
@@ -523,71 +291,20 @@
         }
         if (e.target.hasAttribute('data-remove')) { delete cart[id]; renderCart(); }
       });
-      checkoutBtn.addEventListener('click', openCheckout);
-      document.querySelector('.checkout-back').addEventListener('click', function(){ closeCheckout(true); });
-      document.querySelector('.checkout-close').addEventListener('click', function(){ closeCheckout(false); });
-      checkoutForm.addEventListener('submit', function(e){
-        e.preventDefault();
-        if (!checkoutForm.reportValidity()) return;
-        var method = checkoutForm.querySelector('input[name="paymethod"]:checked').value;
-        var btn = document.getElementById('placeOrderBtn');
-        var origLabel = btn.innerHTML;
-        function setBusy(busy, labelEn, labelMl) {
-          btn.disabled = busy;
-          btn.innerHTML = busy ? '<span>' + esc(t(labelEn, labelMl)) + '</span>' : origLabel;
-        }
-        var payload = collectCheckout();
-        payload.method = method;
-        setBusy(true, 'Placing your order…', 'ഓർഡർ നൽകുന്നു…');
-        postJSON('/api/orders', payload).then(function(created){
-          if (method === 'cod') {
-            var snap = buildOrder('cod', created);
-            setBusy(false);
-            completeOrder(snap, null);
-            return null;
-          }
-          // Online: ask the server for a Cashfree session, then hand off.
-          return postJSON('/api/payments/session', { orderId: created.orderId }).then(function(sess){
-            return loadCashfreeSdk().then(function(){
-              setBusy(false);
-              var cf = Cashfree({ mode: sess.environment === 'production' ? 'production' : 'sandbox' });
-              cf.checkout({ paymentSessionId: sess.paymentSessionId, redirectTarget: '_self' });
-            });
-          });
-        }).catch(function(err){
-          setBusy(false);
-          showToast(err.message || t('Could not place the order. Please try again.', 'ഓർഡർ നൽകാനായില്ല. വീണ്ടും ശ്രമിക്കുക.'));
-        });
+      // Checkout is its own page (/checkout) so a reload cannot lose it.
+      checkoutBtn.addEventListener('click', function(e){
+        if (checkoutBtn.getAttribute('aria-disabled') === 'true') e.preventDefault();
       });
-      // Cash on Delivery stays hidden unless the server has ENABLE_COD=true.
-      fetch('/api/config', { headers: { 'Accept': 'application/json' } })
-        .then(function(r){ return r.ok ? r.json() : {}; })
-        .then(function(cfg){
-          if (!cfg || cfg.cod !== true) return;
-          var codOption = document.getElementById('codOption');
-          codOption.hidden = false;
-          codOption.querySelector('input').disabled = false;
-        })
-        .catch(function(){});
-      checkoutForm.querySelectorAll('input[name="paymethod"]').forEach(function(radio){
-        radio.addEventListener('change', renderPayNote);
-      });
-      document.querySelector('.confirmation-back').addEventListener('click', function(){ closeConfirmation(true); });
-      document.querySelector('.confirmation-close').addEventListener('click', function(){ closeConfirmation(false); });
       document.addEventListener('keydown', function(e){
-        if (e.key !== 'Escape') return;
-        if (confirmationOverlay.classList.contains('open')) closeConfirmation(true);
-        else if (checkoutOverlay.classList.contains('open')) closeCheckout(false);
-        else if (overlay.classList.contains('open')) closeCart();
+        if (e.key === 'Escape' && overlay.classList.contains('open')) closeCart();
       });
       renderCart();
-      renderCheckout();
       updateHeroPrice();
       if (window.location.hash === '#cart' && totalQty() > 0) openCart();
       // Pull the live catalog (admin may have added/edited products or stock);
       // fall back to the built-in list if the API is unreachable.
       ANS.refreshProducts().then(function (updated) {
-        if (updated) { renderHomeGrid(); renderCart(); renderCheckout(); updateHeroPrice(); }
+        if (updated) { renderHomeGrid(); renderCart(); updateHeroPrice(); }
       });
     })();
   </script>
