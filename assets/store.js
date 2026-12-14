@@ -80,7 +80,12 @@
     var clean = {};
     Object.keys(c).forEach(function (id) {
       var q = Number(c[id]);
-      if (PRODUCTS[id] && q > 0) clean[id] = Math.min(99, Math.floor(q));
+      // Do NOT prune ids missing from PRODUCTS: at page load PRODUCTS is
+      // still the built-in fallback (only the launch range), so pruning
+      // here would silently drop newer products from the cart on every
+      // page navigation. Renderers skip unknown ids until the live
+      // catalog refresh replaces PRODUCTS.
+      if (q > 0) clean[id] = Math.min(99, Math.floor(q));
     });
     return clean;
   }
@@ -152,6 +157,14 @@
   function priceNoteHTML(p, lang) {
     var n = priceNote(p, lang);
     return n ? '<p class="price-note">' + esc(n) + '</p>' : '';
+  }
+  // Cart / checkout note: shown once under the total when at least one
+  // item in the cart carries the price note.
+  function cartPriceNote(cart, lang) {
+    var ids = Object.keys(cart || {}).filter(function (id) { return cart[id] > 0 && PRODUCTS[id]; });
+    var any = ids.some(function (id) { return PRODUCTS[id].showPriceNote !== false; });
+    if (!any) return '';
+    return lang === 'ml' ? PRICE_NOTE_ML : PRICE_NOTE_EN;
   }
 
   function esc(s) {
@@ -226,6 +239,7 @@
     productCardHTML: productCardHTML,
     priceNote: priceNote,
     priceNoteHTML: priceNoteHTML,
+    cartPriceNote: cartPriceNote,
     cart: { load: loadCart, save: saveCart, clear: clearCart, onChange: onCartChange, count: cartCount, total: cartTotal },
     ui: { syncCartBadge: syncCartBadge, notifyAdded: notifyAdded },
     money: money,

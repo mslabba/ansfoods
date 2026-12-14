@@ -110,8 +110,9 @@
       <div class="cart-items" id="cartItems"></div>
       <div class="cart-foot">
         <div class="total-row"><span><span data-en>Total</span><span data-ml lang="ml">ആകെ</span></span><strong id="cartTotal">₹0</strong></div>
-        <p class="delivery-copy"><span data-en>Shipping charges and delivery time are confirmed after you place the order.</span><span data-ml lang="ml">ഓർഡർ നൽകിയ ശേഷം ഷിപ്പിംഗ് ചാർജും ഡെലിവറി സമയവും സ്ഥിരീകരിക്കും.</span></p>
-        <a class="checkout-btn" id="checkoutBtn" href="/#cart"><span data-en>Proceed to checkout</span><span data-ml lang="ml">ചെക്ക്ഔട്ടിലേക്ക് തുടരുക</span></a>
+        <p class="cart-price-note" id="cartPriceNote" hidden></p>
+        <p class="delivery-copy"><span data-en>Delivery time is confirmed after you place the order.</span><span data-ml lang="ml">ഓർഡർ നൽകിയ ശേഷം ഡെലിവറി സമയം സ്ഥിരീകരിക്കും.</span></p>
+        <a class="checkout-btn" id="checkoutBtn" href="/checkout"><span data-en>Proceed to checkout</span><span data-ml lang="ml">ചെക്ക്ഔട്ടിലേക്ക് തുടരുക</span></a>
       </div>
     </section>
   </div>
@@ -131,6 +132,8 @@
   var overlay = document.getElementById('cartOverlay');
   var cartItems = document.getElementById('cartItems');
   var cartTotal = document.getElementById('cartTotal');
+  var cartPriceNote = document.getElementById('cartPriceNote');
+  var checkoutBtn = document.getElementById('checkoutBtn');
   var lastFocus = null;
 
   function t(en, ml) { return language === 'ml' ? ml : en; }
@@ -214,10 +217,17 @@
     var ids = Object.keys(cart).filter(function (id) { return cart[id] > 0 && ANS.PRODUCTS[id]; });
     document.querySelector('.cart-count').textContent = ANS.cart.count(cart);
     cartTotal.textContent = ANS.money(ANS.cart.total(cart));
-    if (!ids.length) {
+    var note = ANS.cartPriceNote(cart, language);
+    cartPriceNote.textContent = note;
+    cartPriceNote.hidden = !note;
+    if (ANS.cart.count(cart) === 0) {
       cartItems.innerHTML = '<p class="cart-empty">' + t('Your cart is empty.', 'നിങ്ങളുടെ കാർട്ട് ശൂന്യമാണ്.') + '</p>';
+      checkoutBtn.setAttribute('aria-disabled', 'true');
+      checkoutBtn.style.opacity = '.45';
       return;
     }
+    checkoutBtn.removeAttribute('aria-disabled');
+    checkoutBtn.style.opacity = '1';
     cartItems.innerHTML = ids.map(function (id) {
       var p = ANS.PRODUCTS[id];
       return '<div class="cart-item"><img src="' + imgSrc(p.img) + '" alt="" />' +
@@ -251,6 +261,10 @@
   document.querySelector('.cart-trigger').addEventListener('click', openCart);
   overlay.querySelector('.close-btn').addEventListener('click', closeCart);
   overlay.addEventListener('click', function (e) { if (e.target === overlay) closeCart(); });
+  // Checkout is its own page (/checkout) so a reload cannot lose it.
+  checkoutBtn.addEventListener('click', function (e) {
+    if (checkoutBtn.getAttribute('aria-disabled') === 'true') e.preventDefault();
+  });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && overlay.classList.contains('open')) closeCart();
   });
@@ -268,6 +282,11 @@
 
   /* ---------- init ---------- */
   renderCart();
+  // Pull the live catalog so cart items for products beyond the built-in
+  // fallback range display and price correctly in the drawer.
+  ANS.refreshProducts().then(function (updated) {
+    if (updated) renderCart();
+  });
   fetch('/api/products/' + encodeURIComponent(slug))
     .then(function (res) {
       if (!res.ok) throw new Error('not found');
@@ -286,6 +305,7 @@
         stock: product.stock, img: imgSrc(product.image),
         type: product.type, featured: product.featured,
         benefits: product.benefits || [],
+        showPriceNote: product.showPriceNote !== false,
       };
       document.getElementById('productLoading').hidden = true;
       document.getElementById('productDetail').hidden = false;

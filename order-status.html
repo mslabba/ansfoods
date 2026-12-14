@@ -79,7 +79,7 @@
     missing: { en:'No order found.', ml:'ഓർഡർ കണ്ടെത്തിയില്ല.' },
     oid: { en:'Order ID', ml:'ഓർഡർ ഐഡി' },
     shop: { en:'Continue shopping', ml:'ഷോപ്പിംഗ് തുടരുക' },
-    retry: { en:'Back to cart', ml:'കാർട്ടിലേക്ക് മടങ്ങുക' },
+    retry: { en:'Back to checkout', ml:'ചെക്ക്ഔട്ടിലേക്ക് മടങ്ങുക' },
     home: { en:'Back to home', ml:'ഹോമിലേക്ക് മടങ്ങുക' },
     wa: { en:'Connect on WhatsApp', ml:'വാട്ട്‌സ്ആപ്പിൽ ബന്ധപ്പെടുക' }
   };
@@ -105,7 +105,9 @@
     var shopBtn = document.getElementById('shopBtn');
     var failed = status === 'failed' || status === 'cancelled';
     shopBtn.textContent = failed ? T.retry[lang] : T.shop[lang];
-    shopBtn.href = failed ? '/#cart' : '/shop';
+    // Failed payment: back to the standalone checkout — the cart is kept
+    // and the typed details are restored, so retrying is one tap.
+    shopBtn.href = failed ? '/checkout' : '/shop';
     var icon = document.getElementById('icon'), title = document.getElementById('title'), desc = document.getElementById('desc');
     if (status === 'paid') {
       icon.innerHTML = '<div class="mark">✓</div>';
