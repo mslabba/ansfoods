@@ -25,9 +25,15 @@ services:
       PORT: 4000
     ports:
       - "8090:4000"
+    volumes:
+      # Uploaded product photos. Without this volume they live only inside
+      # the container and are wiped on every redeploy (the DB survives in
+      # ansfoods_pg and keeps pointing at files that no longer exist).
+      - ansfoods_uploads:/app/public/assets/uploads
     depends_on:
       postgres:
         condition: service_healthy
 
 volumes:
   ansfoods_pg:
+  ansfoods_uploads:
