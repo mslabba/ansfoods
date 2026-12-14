@@ -179,6 +179,7 @@ function publicProduct(p) {
     image: p.image, type: p.type, featured: p.featured,
     stock: p.stock,
     pricePaise: p.pricePaise, price: p.pricePaise / 100,
+    showPriceNote: p.showPriceNote !== false,
     benefits: p.benefits || [],
   };
 }

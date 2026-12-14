@@ -140,6 +140,20 @@
 
   function money(n) { return '₹' + Number(n).toLocaleString('en-IN'); }
 
+  // Price note shown under a product's price when the admin has it on
+  // (per-product, from the admin product form). Defaults to shown: a
+  // product without the flag (old catalog, offline fallback) shows it.
+  var PRICE_NOTE_EN = 'Inclusive of taxes and delivery charge';
+  var PRICE_NOTE_ML = 'നികുതിയും ഡെലിവറി ചാർജും ഉൾപ്പെടെ';
+  function priceNote(p, lang) {
+    if (!p || p.showPriceNote === false) return '';
+    return lang === 'ml' ? PRICE_NOTE_ML : PRICE_NOTE_EN;
+  }
+  function priceNoteHTML(p, lang) {
+    var n = priceNote(p, lang);
+    return n ? '<p class="price-note">' + esc(n) + '</p>' : '';
+  }
+
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -164,6 +178,7 @@
             copyEn: p.copyEn || '', copyMl: p.copyMl || '',
             img: p.image || '', price: p.pricePaise / 100,
             featured: p.featured || 0, stock: p.stock == null ? 0 : p.stock,
+            showPriceNote: p.showPriceNote !== false,
             benefits: Array.isArray(p.benefits) ? p.benefits : []
           };
         });
@@ -196,6 +211,7 @@
       (short ? '<p class="product-copy">' + esc(short) + '</p>' : '') +
       '<div class="product-bottom"><div class="price"><strong>' + money(p.price) + '</strong><span>900 g</span></div>' +
       '<div class="product-actions">' + btn + '</div></div>' +
+      priceNoteHTML(p, lang) +
       (low ? '<p class="stock-note">' + esc(ml ? 'അവശേഷിക്കുന്നത് ' + p.stock + ' എണ്ണം' : 'Only ' + p.stock + ' left') + '</p>' : '') +
       '</div></article>';
   }
@@ -208,6 +224,8 @@
     refreshProducts: refreshProducts,
     productName: productName,
     productCardHTML: productCardHTML,
+    priceNote: priceNote,
+    priceNoteHTML: priceNoteHTML,
     cart: { load: loadCart, save: saveCart, clear: clearCart, onChange: onCartChange, count: cartCount, total: cartTotal },
     ui: { syncCartBadge: syncCartBadge, notifyAdded: notifyAdded },
     money: money,

@@ -769,6 +769,8 @@
     }
     .nav-link:hover { color: var(--ink); background: color-mix(in srgb, var(--forest) 10%, transparent); }
     .stock-note { font-size: 12px; color: var(--gold); font-weight: 700; margin: 8px 0 0; }
+    .price-note { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+    .detail-price-note { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
     .add-btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
 
     /* Legal & policy pages + footer policy links */

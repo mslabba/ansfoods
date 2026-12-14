@@ -70,6 +70,7 @@
             <div class="detail-price"><strong id="detailPrice"></strong><span><span data-en>per 900 g pack</span><span data-ml lang="ml">900 ഗ്രാം പാക്കിന്</span></span></div>
             <button class="add-btn detail-add" id="detailAdd" type="button"><span data-en>Add to cart</span><span data-ml lang="ml">കാർട്ടിൽ ചേർക്കുക</span></button>
           </div>
+          <p class="detail-price-note" id="detailPriceNote" hidden></p>
           <p class="detail-stock" id="detailStock" hidden></p>
           <div class="detail-benefits" id="detailBenefits" hidden>
             <h2><span data-en>Millet wellness benefits</span><span data-ml lang="ml">മില്ലറ്റിന്റെ ആരോഗ്യ ഗുണങ്ങൾ</span></h2>
@@ -155,6 +156,10 @@
     document.getElementById('detailLocal').textContent = t(product.grainEn, product.grainMl);
     document.getElementById('detailDescription').textContent = t(product.copyEn, product.copyMl);
     document.getElementById('detailPrice').textContent = ANS.money(product.price);
+    var noteEl = document.getElementById('detailPriceNote');
+    var note = ANS.priceNote(product, language);
+    if (note) { noteEl.textContent = note; noteEl.hidden = false; }
+    else { noteEl.hidden = true; }
     var addBtn = document.getElementById('detailAdd');
     var stockEl = document.getElementById('detailStock');
     if (product.stock <= 0) {
